@@ -43,8 +43,10 @@ func newScanCommand(scanner Scanner) *cobra.Command {
 	var githubTokenEnv string
 
 	cmd := &cobra.Command{
-		Use:   "scan",
-		Short: "Scan Go module dependencies",
+		Use:           "scan",
+		Short:         "Scan Go module dependencies",
+		SilenceUsage:  true,
+		SilenceErrors: true,
 		RunE: func(cmd *cobra.Command, args []string) error {
 			if scanner == nil {
 				token := ""
