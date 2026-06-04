@@ -4,7 +4,7 @@ import (
 	"bytes"
 	"testing"
 
-	"github.com/k0styan/depscout/internal/model"
+	"github.com/k0styanpro/depscout/internal/model"
 )
 
 func TestExplainCommandFiltersOneModule(t *testing.T) {

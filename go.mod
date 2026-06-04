@@ -1,4 +1,4 @@
-module github.com/k0styan/depscout
+module github.com/k0styanpro/depscout
 
 go 1.26.2
 

@@ -7,7 +7,7 @@ import (
 	"io"
 	"strings"
 
-	"github.com/k0styan/depscout/internal/model"
+	"github.com/k0styanpro/depscout/internal/model"
 )
 
 type ModuleInfo struct {

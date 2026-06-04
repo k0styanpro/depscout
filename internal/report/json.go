@@ -3,7 +3,7 @@ package report
 import (
 	"encoding/json"
 
-	"github.com/k0styan/depscout/internal/model"
+	"github.com/k0styanpro/depscout/internal/model"
 )
 
 func RenderJSON(report model.Report) (string, error) {

@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/k0styan/depscout/internal/model"
+	"github.com/k0styanpro/depscout/internal/model"
 )
 
 func TestEvaluateCriticalForDirectVulnerability(t *testing.T) {

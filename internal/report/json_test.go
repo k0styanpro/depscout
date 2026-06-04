@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"testing"
 
-	"github.com/k0styan/depscout/internal/model"
+	"github.com/k0styanpro/depscout/internal/model"
 )
 
 func TestRenderJSONReport(t *testing.T) {

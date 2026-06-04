@@ -5,8 +5,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/k0styan/depscout/internal/gomod"
-	"github.com/k0styan/depscout/internal/model"
+	"github.com/k0styanpro/depscout/internal/gomod"
+	"github.com/k0styanpro/depscout/internal/model"
 )
 
 func TestScannerBuildsReport(t *testing.T) {

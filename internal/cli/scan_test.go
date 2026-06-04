@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/k0styan/depscout/internal/model"
-	"github.com/k0styan/depscout/internal/scan"
+	"github.com/k0styanpro/depscout/internal/model"
+	"github.com/k0styanpro/depscout/internal/scan"
 )
 
 func TestScanCommandJSON(t *testing.T) {

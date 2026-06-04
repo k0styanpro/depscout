@@ -1,7 +1,7 @@
 # depscout
 
-[![CI](https://github.com/k0styan/depscout/actions/workflows/ci.yml/badge.svg)](https://github.com/k0styan/depscout/actions/workflows/ci.yml)
-[![Go Reference](https://pkg.go.dev/badge/github.com/k0styan/depscout.svg)](https://pkg.go.dev/github.com/k0styan/depscout)
+[![CI](https://github.com/k0styanpro/depscout/actions/workflows/ci.yml/badge.svg)](https://github.com/k0styanpro/depscout/actions/workflows/ci.yml)
+[![Go Reference](https://pkg.go.dev/badge/github.com/k0styanpro/depscout.svg)](https://pkg.go.dev/github.com/k0styanpro/depscout)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 `depscout` tells Go developers whether their dependencies look healthy enough to trust, with explainable risk findings for local development and CI.
@@ -11,7 +11,7 @@ It complements `govulncheck`: vulnerability records are one input, but `depscout
 ## Quick Start
 
 ```bash
-go install github.com/k0styan/depscout/cmd/depscout@latest
+go install github.com/k0styanpro/depscout/cmd/depscout@latest
 depscout scan
 ```
 
@@ -80,7 +80,7 @@ jobs:
       - uses: actions/setup-go@v6
         with:
           go-version: '1.26'
-      - run: go install github.com/k0styan/depscout/cmd/depscout@latest
+      - run: go install github.com/k0styanpro/depscout/cmd/depscout@latest
       - run: depscout scan --fail-on high
 ```
 

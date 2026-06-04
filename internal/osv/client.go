@@ -8,7 +8,7 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/k0styan/depscout/internal/model"
+	"github.com/k0styanpro/depscout/internal/model"
 )
 
 const DefaultBaseURL = "https://api.osv.dev"

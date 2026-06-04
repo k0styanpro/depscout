@@ -8,7 +8,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/k0styan/depscout/internal/model"
+	"github.com/k0styanpro/depscout/internal/model"
 )
 
 const GitHubDefaultBaseURL = "https://api.github.com"

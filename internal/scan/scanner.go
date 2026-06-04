@@ -5,10 +5,10 @@ import (
 	"sort"
 	"time"
 
-	"github.com/k0styan/depscout/internal/gomod"
-	"github.com/k0styan/depscout/internal/license"
-	"github.com/k0styan/depscout/internal/model"
-	"github.com/k0styan/depscout/internal/risk"
+	"github.com/k0styanpro/depscout/internal/gomod"
+	"github.com/k0styanpro/depscout/internal/license"
+	"github.com/k0styanpro/depscout/internal/model"
+	"github.com/k0styanpro/depscout/internal/risk"
 )
 
 type Options struct {

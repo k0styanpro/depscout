@@ -5,7 +5,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/k0styan/depscout/internal/model"
+	"github.com/k0styanpro/depscout/internal/model"
 )
 
 type Input struct {

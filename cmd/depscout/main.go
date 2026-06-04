@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/k0styan/depscout/internal/cli"
+	"github.com/k0styanpro/depscout/internal/cli"
 )
 
 var (

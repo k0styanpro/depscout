@@ -6,11 +6,11 @@ import (
 	"os"
 	"time"
 
-	"github.com/k0styan/depscout/internal/forge"
-	"github.com/k0styan/depscout/internal/model"
-	"github.com/k0styan/depscout/internal/osv"
-	"github.com/k0styan/depscout/internal/report"
-	"github.com/k0styan/depscout/internal/scan"
+	"github.com/k0styanpro/depscout/internal/forge"
+	"github.com/k0styanpro/depscout/internal/model"
+	"github.com/k0styanpro/depscout/internal/osv"
+	"github.com/k0styanpro/depscout/internal/report"
+	"github.com/k0styanpro/depscout/internal/scan"
 	"github.com/spf13/cobra"
 )
 
