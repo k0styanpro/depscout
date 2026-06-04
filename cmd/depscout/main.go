@@ -15,7 +15,8 @@ var (
 )
 
 func main() {
-	cmd := cli.NewRootCommand(cli.WithVersion(version, commit, date))
+	metadata := currentBuildMetadata()
+	cmd := cli.NewRootCommand(cli.WithVersion(metadata.version, metadata.commit, metadata.date))
 	if err := cmd.Execute(); err != nil {
 		var exitErr cli.ExitError
 		if errors.As(err, &exitErr) {
