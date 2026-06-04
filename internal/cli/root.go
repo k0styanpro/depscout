@@ -35,6 +35,7 @@ func NewRootCommand(options ...RootOption) *cobra.Command {
 		SilenceUsage:  true,
 		SilenceErrors: true,
 	}
+	cmd.SetVersionTemplate("{{.Version}}\n")
 
 	cmd.AddCommand(newScanCommand(nil))
 	cmd.AddCommand(newExplainCommand(nil))

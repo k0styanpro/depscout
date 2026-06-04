@@ -2,6 +2,7 @@ package cli
 
 import (
 	"bytes"
+	"strings"
 	"testing"
 )
 
@@ -16,9 +17,10 @@ func TestRootVersionFlag(t *testing.T) {
 		t.Fatalf("Execute() error = %v", err)
 	}
 
-	assertContains(t, out.String(), "depscout 1.2.3")
-	assertContains(t, out.String(), "commit abc123")
-	assertContains(t, out.String(), "built 2026-06-04")
+	want := "depscout 1.2.3 (commit abc123, built 2026-06-04)"
+	if got := strings.TrimSpace(out.String()); got != want {
+		t.Fatalf("version output = %q, want %q", got, want)
+	}
 }
 
 func TestVersionCommand(t *testing.T) {
@@ -32,5 +34,8 @@ func TestVersionCommand(t *testing.T) {
 		t.Fatalf("Execute() error = %v", err)
 	}
 
-	assertContains(t, out.String(), "depscout 1.2.3")
+	want := "depscout 1.2.3 (commit abc123, built 2026-06-04)"
+	if got := strings.TrimSpace(out.String()); got != want {
+		t.Fatalf("version output = %q, want %q", got, want)
+	}
 }
