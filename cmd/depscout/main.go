@@ -8,8 +8,14 @@ import (
 	"github.com/k0styan/depscout/internal/cli"
 )
 
+var (
+	version = "dev"
+	commit  = "none"
+	date    = "unknown"
+)
+
 func main() {
-	cmd := cli.NewRootCommand()
+	cmd := cli.NewRootCommand(cli.WithVersion(version, commit, date))
 	if err := cmd.Execute(); err != nil {
 		var exitErr cli.ExitError
 		if errors.As(err, &exitErr) {
