@@ -14,8 +14,9 @@ import (
 const GitHubDefaultBaseURL = "https://api.github.com"
 
 type Repo struct {
-	Owner string
-	Name  string
+	Owner       string
+	Name        string
+	ProjectPath string
 }
 
 type GitHubClient struct {

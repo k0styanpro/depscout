@@ -66,6 +66,7 @@ type Report struct {
 	RootModule string    `json:"root_module,omitempty"`
 	Generated  time.Time `json:"generated,omitempty"`
 	Modules    []Finding `json:"modules"`
+	Ignored    []Finding `json:"ignored,omitempty"`
 }
 
 func RiskRank(level RiskLevel) int {

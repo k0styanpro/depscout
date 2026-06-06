@@ -1,0 +1,17 @@
+{
+  "ignore": [
+    {
+      "module": "github.com/acme/legacy",
+      "version": "v1.2.3",
+      "risk": "medium",
+      "evidence": "forge.stale",
+      "reason": "migration tracked in SECURITY-123",
+      "expires": "2026-12-31"
+    }
+  ],
+  "cache": {
+    "enabled": true,
+    "dir": ".depscout-cache",
+    "ttl": "24h"
+  }
+}

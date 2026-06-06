@@ -34,8 +34,10 @@ OK    github.com/go-chi/chi/v5 v5.2.3
 ```bash
 depscout scan
 depscout scan --json
+depscout scan --format sarif > depscout.sarif
 depscout scan --fail-on high
 depscout scan --dir ./services/api
+depscout scan --config .depscout.json
 depscout explain github.com/example/module
 depscout version
 ```
@@ -46,9 +48,54 @@ Useful flags:
 | --- | --- |
 | `--dir` | Scan a Go module outside the current directory. |
 | `--json` | Write a stable JSON report for automation. |
+| `--format` | Write `text`, `json`, or `sarif`. |
+| `--config` | Read a config file. Defaults to `.depscout.json` in `--dir` when present. |
 | `--fail-on` | Return exit code `1` when a risk level is at least `low`, `medium`, `high`, or `critical`. |
 | `--timeout` | Bound external lookups. |
 | `--github-token-env` | Read a GitHub token from an environment variable. Defaults to `GITHUB_TOKEN`. |
+| `--gitlab-token-env` | Read a GitLab token from an environment variable. Defaults to `GITLAB_TOKEN`. |
+| `--cache-dir` | Directory for OSV and forge lookup cache entries. |
+| `--cache-ttl` | Cache TTL as a Go duration, for example `24h`. |
+| `--no-cache` | Disable lookup caching. |
+
+## Config File
+
+`depscout` automatically reads `.depscout.json` from the scanned module directory when the file exists. Use `--config` to point at another file.
+
+Example:
+
+```json
+{
+  "ignore": [
+    {
+      "module": "github.com/acme/legacy",
+      "version": "v1.2.3",
+      "risk": "medium",
+      "evidence": "forge.stale",
+      "reason": "migration tracked in SECURITY-123",
+      "expires": "2026-12-31"
+    }
+  ],
+  "cache": {
+    "enabled": true,
+    "dir": ".depscout-cache",
+    "ttl": "24h"
+  }
+}
+```
+
+Ignore rules suppress matching findings from normal output and `--fail-on` threshold checks. JSON output keeps suppressed findings under the `ignored` field with a `depscout.ignored` evidence item.
+
+Ignore rule fields:
+
+| Field | Purpose |
+| --- | --- |
+| `module` | Required module path. Supports `*`, `?`, and `[]` glob patterns. |
+| `version` | Optional exact module version. |
+| `risk` | Optional exact risk level: `ok`, `low`, `medium`, `high`, or `critical`. |
+| `evidence` | Optional evidence code such as `osv.vulnerable` or `forge.stale`. |
+| `reason` | Optional human-readable justification. |
+| `expires` | Optional expiry date in `YYYY-MM-DD`; expired rules make the scan fail with exit code `2`. |
 
 ## What It Checks
 
@@ -57,9 +104,9 @@ Useful flags:
 | Direct vs transitive dependency | `go mod graph` | Direct dependencies usually need faster review. |
 | Dependency paths | `go mod graph` | Shows why a transitive module is present. |
 | Known vulnerabilities | OSV | Flags module-level vulnerability records. |
-| Local license files | Go module cache | Highlights missing or unknown license data. |
-| Archived repositories | GitHub API | Archived dependencies are hard to maintain safely. |
-| Stale repository activity | GitHub API | Long inactivity can indicate maintenance risk. |
+| Local license files | Go module cache | Highlights missing or unknown license data with SPDX-style classification for common licenses. |
+| Archived repositories | GitHub or GitLab API | Archived dependencies are hard to maintain safely. |
+| Stale repository activity | GitHub or GitLab API | Long inactivity can indicate maintenance risk. |
 | Local replacements | `go list -m -json all` | Local replaces can hide unreleased or non-reproducible code. |
 
 ## CI
@@ -104,6 +151,15 @@ The JSON report includes:
 - risk level
 - evidence items
 - dependency paths
+- ignored findings when config ignore rules match
+
+## SARIF Output
+
+```bash
+depscout scan --format sarif > depscout.sarif
+```
+
+The SARIF output uses SARIF `2.1.0` and emits one result per non-ignored evidence item. Results point at `go.mod` because `depscout` reports module-level dependency health findings.
 
 ## Scope
 
@@ -122,11 +178,10 @@ make scan
 
 ## Roadmap
 
-- Config file with documented ignore rules.
-- SARIF or GitHub annotations.
-- Result caching for large repositories.
-- GitLab repository metadata.
-- More precise license classification.
+- GitHub annotations in addition to SARIF.
+- SARIF upload workflow examples.
+- GitLab self-host configuration.
+- More ecosystems beyond Go modules.
 
 ## License
 
